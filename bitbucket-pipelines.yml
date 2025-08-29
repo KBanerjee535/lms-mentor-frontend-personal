@@ -1,0 +1,38 @@
+image: node:20.10.0-alpine3.19
+
+definitions:
+  steps:
+    - step: &s3-pipeline-anchor
+        name: "Lms Mentor Build"
+        cache:
+          - node
+        script:
+          - yarn
+          - yarn build:production
+          - pipe: atlassian/aws-s3-deploy:1.6.0
+            variables:
+              AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+              AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+              AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION}
+              S3_BUCKET: ${S3_BUCKET_NAME}
+              LOCAL_PATH: ./dist/
+        artifacts:
+          - dist/**
+
+pipelines:
+  branches:
+    dev:
+      - stage:
+          name: dev
+          deployment: dev
+          steps:
+            - step:
+                <<: *s3-pipeline-anchor
+
+    main:
+      - stage:
+          name: prod
+          deployment: prod
+          steps:
+            - step:
+                <<: *s3-pipeline-anchor

@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+//reset global styles
+*,
+::before,
+::after {
+  border-width: 0;
+  border-style: solid;
+  border-color: theme('borderColor.DEFAULT', currentColor);
+}
+
+ul {
+  list-style-type: none;
+}
+
+button {
+  background-color: Transparent;
+  background-repeat: no-repeat;
+  border: none;
+  overflow: hidden;
+}
+
+.custom-shadow-user {
+  box-shadow: 2px 0px 5px rgba(3, 3, 3, 0.2), 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.custom-shadow {
+  box-shadow: 2px 0.8px 10px rgba(243, 235, 235, 0.2),
+    0 4px 6px rgba(0, 0, 0, 0.1);
+}
